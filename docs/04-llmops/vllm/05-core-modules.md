@@ -204,7 +204,7 @@ V1 的 `KVCacheManager` 接口更统一，便于接入新的 attention backend�
 
 - 维护 `InputBatch`，根据 `SchedulerOutput` 每轮重新构造输入张量。
 - 调用 `attention` 模块与 `sampler`。
-- 自 v0.29.0（2026-09-09）起，**Model Runner V2** 成为默认执行层：CPU 侧单步开销更低，支持 PP 下的 MTP/EAGLE 推测解码与 prefill/decode 双 batch 重叠；MRV1 计划在 v0.32 移除。
+- 自 v0.29.0（2026-09-09）起，**Model Runner V2** 成为默认执行层：CPU 侧单步开销更低，支持 PP 下的 MTP/EAGLE 推测解码与 prefill/decode 双 batch 重叠；v0.32.0（2026-10-18）起成为 ROCm 默认并移除模型特定的 MRV1 例外。
 
 ### 输入
 

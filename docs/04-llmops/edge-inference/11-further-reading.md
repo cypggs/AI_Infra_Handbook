@@ -14,11 +14,11 @@ title: 11. 延伸阅读
 
 ## 11.2 一手文档与版本锚点
 
-| 资源 | 锚点（截至 2026-10） |
+| 资源 | 锚点（截至 2026-11） |
 |---|---|
-| llama.cpp Releases | v0.7.0（2026-10-15），ggml v0.27.0，github.com/ggml-org/llama.cpp |
-| ExecuTorch Releases | v1.5.1（2026-09-23），QNN/Core ML/XNNPACK 三线，github.com/pytorch/executorch |
-| ONNX Runtime Releases | v1.31.0（2026-10-09），github.com/microsoft/onnxruntime |
+| llama.cpp Releases | v1.0.0（2026-11-13），ggml v1.0.0，github.com/ggml-org/llama.cpp |
+| ExecuTorch Releases | v1.6.0（2026-11-12），QNN/Core ML/XNNPACK 三线，github.com/pytorch/executorch |
+| ONNX Runtime Releases | v1.32.0（2026-11-13），github.com/microsoft/onnxruntime |
 | MLX Releases | v0.32.4（2026-10-14），github.com/ml-explore/mlx |
 | coremltools | 9.x 稳定版，github.com/apple/coremltools |
 | Apple Security Blog: Private Cloud Compute | 2024-06-10 发布，security.apple.com/blog/private-cloud-compute/ |

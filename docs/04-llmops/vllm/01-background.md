@@ -15,7 +15,7 @@
 
 vLLM 由伯克利 LMSYS 团队开发，2023 年 9 月发布 [PagedAttention 论文](https://arxiv.org/abs/2309.06180)（SOSP 2023），同年开源。它把操作系统中经典的虚拟内存分页思想引入 LLM 推理，提出了 **PagedAttention**：把 KV Cache 切分成固定大小的 Block，通过 Block Table 动态映射，从而大幅提高显存利用率。
 
-截至 2026 年 10 月，vLLM 已演进至 [v0.31.0](https://github.com/vllm-project/vllm/releases)（2026-10-05），保持约每两周一个版本的迭代速度。V1 引擎自 2025 年起成为默认引擎，**Model Runner V2** 自 v0.29.0（2026-09-09）起成为所有模型的默认执行层（V1 Model Runner 计划在 v0.32 移除）。vLLM 支持 200+ 模型家族、多种量化格式、多模态推理与分布式并行，是开源 LLM 推理领域事实上的默认选择之一。
+截至 2026 年 11 月，vLLM 稳定版为 [v0.32.0](https://github.com/vllm-project/vllm/releases)（2026-10-18），v0.33 已进入 RC（v0.33.0rc3，2026-11-02），保持约每两周一个版本的迭代速度。V1 引擎自 2025 年起成为默认引擎，**Model Runner V2** 自 v0.29.0（2026-09-09）起成为所有模型的默认执行层，v0.32.0 又将其设为 ROCm 的默认并移除了模型特定的 MRV1 例外，MRV1 全面退场进入倒计时。vLLM 支持 200+ 模型家族、多种量化格式、多模态推理与分布式并行，是开源 LLM 推理领域事实上的默认选择之一。
 
 ### 2025–2026 年的重要演进
 
@@ -28,6 +28,7 @@ vLLM 由伯克利 LMSYS 团队开发，2023 年 9 月发布 [PagedAttention 论�
 - **MoE 大规模并行**：专家并行（EP）+ EPLB（Expert Load Balancing）与宽 EP 部署，官方实现 DeepSeek 在 H200 上单卡 2.2k tok/s 的大规模 serving（vLLM 博客，2025-12-17）。
 - **与 RL 训练打通**：Native RL API、bitwise 一致的训推同步（v0.29.0 引入 `sharded_rdt` P2P 权重同步后端），让 vLLM 同时成为 RL rollout 的事实标准引擎。
 - **运维体验**：`vllm preload` 权重缓存守护进程实现秒级重启（v0.30.0），Sleep Mode 支持模型显存零重载切换（vLLM 博客，2025-10-26）。
+- **v0.32.0 的三条线**（2026-10-18，814 commits / 363 contributors）：**低精度 KV Cache 普及**——NVFP4 KV cache 扩展到 SM8x/SM90/SM100/SM12x 多代 GPU，GLM-5.x 在 SM100 上默认 FP8 KV cache（每 rank KV 显存减半，吞吐 +2.3–5.5%），ROCm 侧新增 4-bit `ultraquant_4bit`（密度约为 FP8 的 2 倍）；**结构化决策 serving**——新增 `POST /v1/systemone` 端点（`choice`/`noul`/`score` 类结构化决策）与通用的 `hf` tool/reasoning parser（读取 checkpoint 自带的 `response_template`，带模板的新模型无需模型专属 parser）；**serving 提速**——`vllm download-kernels` 预装 FlashInfer kernel、`vllm preload --preload-autotune` 跨重启保持 autotune 表、多 API server（`--api-server-count`）按负载分发连接（短请求 req/s +43–85%），HiSparse 按请求驻留缓存使 GLM-5.3-NVFP4 在 B200 长上下文高并发下吞吐最高 +58%。
 
 ## 没有 vLLM 会怎样？
 

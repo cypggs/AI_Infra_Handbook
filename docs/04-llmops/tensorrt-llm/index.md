@@ -1,6 +1,6 @@
 # TensorRT-LLM
 
-[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) 是 NVIDIA 开源的大语言模型与视觉生成模型推理优化库，核心目标是**把模型一次性编译成硬件专属的极致执行计划，然后在 NVIDIA GPU 上以低延迟、高吞吐持续服务**。 historically它基于 TensorRT 的 Builder → Engine/Plan → Runtime 路径，但从 2026 年中发布的 [1.2](https://github.com/NVIDIA/TensorRT-LLM/releases) 起，TensorRT 后端已被移除，PyTorch 成为唯一执行后端，用户侧的 `LLM` API 保持稳定。截至 2026 年 10 月，稳定版为 1.2，[1.3 处于 RC 周期](https://nvidia.github.io/TensorRT-LLM/release-notes.html)，服务入口推荐 `trtllm-serve` 或经 [NVIDIA Dynamo](https://github.com/ai-dynamo/dynamo) 编排（经典 Triton TRT-LLM 容器已进入弃用流程）。
+[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) 是 NVIDIA 开源的大语言模型与视觉生成模型推理优化库，核心目标是**把模型一次性编译成硬件专属的极致执行计划，然后在 NVIDIA GPU 上以低延迟、高吞吐持续服务**。 historically它基于 TensorRT 的 Builder → Engine/Plan → Runtime 路径，但从 2026 年中发布的 [1.2](https://github.com/NVIDIA/TensorRT-LLM/releases) 起，TensorRT 后端已被移除，PyTorch 成为唯一执行后端，用户侧的 `LLM` API 保持稳定。截至 2026 年 11 月，稳定版仍为 1.2（1.3 未转正式版），[1.4 处于 RC 周期](https://nvidia.github.io/TensorRT-LLM/release-notes.html)（最新 1.4.0rc3），服务入口推荐 `trtllm-serve` 或经 [NVIDIA Dynamo](https://github.com/ai-dynamo/dynamo) 编排（经典 Triton TRT-LLM 容器已进入弃用流程）。
 
 ## 一句话理解
 

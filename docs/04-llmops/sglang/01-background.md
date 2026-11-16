@@ -15,11 +15,12 @@
 
 SGLang 由 LMSYS 团队开发，论文 [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104) 于 2023 年 12 月发布在 arXiv，后收录于 NeurIPS 2024。它提出把 LLM 调用抽象为 **Structured Language Model Programs**，并通过 **RadixAttention** 和 **Runtime 编译优化** 来提升执行效率。
 
-截至 2026 年 10 月，SGLang 已发展到 [v0.5.21](https://github.com/sgl-project/sglang/releases)，支持 200+ 模型，主要进展包括：
+截至 2026 年 11 月，SGLang 已发展到 [v0.5.23](https://github.com/sgl-project/sglang/releases)（2026-11-02；v0.5.22 发布于 2026-10-19），支持 200+ 模型，主要进展包括：
 
 - **缓存体系升级**：HiCache 三层分层 KV 缓存（GPU HBM → 主机内存 → Mooncake / 3FS 等分布式存储）成熟落地，v0.5.19 起统一 Radix Tree 成为所有配置的默认缓存（含 Full-attention-only 模型），v0.5.21 起前缀缓存默认迁移到 Rust 核心。
-- **分离式部署**：PD 分离支撑了 96 张 H100 上 DeepSeek-V3/R1 的大规模专家并行部署（约 5 倍于朴素 TP）；2026 年初进一步推出面向多模态的 EPD（Encoder-Prefill-Decode）分离；v0.5.21 支持 prefill / decode 实例运行时互换角色。
-- **Day-0 模型支持**：DeepSeek-V3.2（稀疏注意力 DSA）官方推荐推理引擎；v0.5.17 起 day-0 支持 Kimi K3（2.8T 参数 LatentMoE、1M 上下文），后续版本又首发支持 Qwen3.8（v0.5.19）、GLM-5.3-Flash（v0.5.20）、DeepSeek-V4.1 Flash、MiMo-V2.6（v0.5.21）等新模型，并覆盖扩散模型与 VLA 模型。
+- **分离式部署**：PD 分离支撑了 96 张 H100 上 DeepSeek-V3/R1 的大规模专家并行部署（约 5 倍于朴素 TP）；2026 年初进一步推出面向多模态的 EPD（Encoder-Prefill-Decode）分离；v0.5.21 支持 prefill / decode 实例运行时互换角色；v0.5.23 上 DeepSeek-V4.1 在 GB300 高负载下 prefill 吞吐最高 +1.5x、32K–64K 首 token 延迟约 -28%。
+- **低延迟模式（v0.5.23）**：可选的 NVIDIA [megakernel](https://github.com/sgl-project/sgl-nvidia-mega) 与 AMD [monokernel](https://github.com/sgl-project/sgl-amd-mono) 插件把 DeepSeek-V4.1-Flash decode 跑成融合持久 kernel，单用户 decode 在 GB300 上最高 +44%、AMD 平台上最高 +75%；v0.5.22 起 DeepSeek-V4.1 在 H200 上每 GPU 吞吐最高 +2.3x，并经 DSpark 登陆 AMD MI350X / MI355X（最高 +1.9x）。
+- **Day-0 模型支持**：DeepSeek-V3.2（稀疏注意力 DSA）官方推荐推理引擎；v0.5.17 起 day-0 支持 Kimi K3（2.8T 参数 LatentMoE、1M 上下文），后续版本又首发支持 Qwen3.8（v0.5.19）、GLM-5.3-Flash（v0.5.20）、DeepSeek-V4.1 Flash、MiMo-V2.6（v0.5.21）、Clef / Clef Flash 与 PPLX-Decider（v0.5.22）、MiniMax-M3.1-Flash、MiniCPM-V 4.7、Muse Spark Open（v0.5.23）等新模型，并覆盖扩散模型与 VLA 模型。
 - **RL 后训练**：提供 sleep / wake-up 显存卸载、`/update_weights_from_tensor` 权重热更新、v0.5.20 起 `return_sampling_mask` 逐步返回采样支撑集与 logprob（训练侧可精确重放 rollout）等能力，成为 veRL 等 RL 框架的事实标准 rollout 引擎。
 
 ## 没有 SGLang 会怎样？
@@ -38,7 +39,7 @@ SGLang 提供了一种开源、易用、对结构化程序友好的方案。
 | 维度 | SGLang | vLLM | TensorRT-LLM | TGI |
 |---|---|---|---|---|
 | 开源协议 | Apache 2.0 | Apache 2.0 | NVIDIA 专有 | Apache 2.0 / 商业 |
-| 维护状态 | 活跃，v0.5.21 | 活跃，V1 默认 | NVIDIA 持续更新 | 2025-12 起维护模式 |
+| 维护状态 | 活跃，v0.5.23 | 活跃，V1 默认 | NVIDIA 持续更新 | 2025-12 起维护模式 |
 | 核心抽象 | LLM Program + RadixAttention | PagedAttention + Continuous Batching | 高度优化的 CUDA Kernel | Continuous Batching |
 | 结构化生成 | 原生深度集成（XGrammar-2） | 通过后端支持 | 有限 | 有限 |
 | 前缀复用 | 自动 Radix Tree | Block-level Prefix Caching | 有限 | 有限 |

@@ -22,7 +22,7 @@
 - LiveKit Agents 文档（docs.livekit.io/agents）：turn detection、自适应打断、误触发恢复的生产实践手册。
 - Pipecat 文档（docs.pipecat.ai）：管道化 Agent 编排与 150+ 服务集成。
 
-## 11.2 官方文档（版本现状以 2026-10 为准）
+## 11.2 官方文档（版本现状以 2026-11 为准）
 
 | 资源 | 覆盖 |
 |---|---|

@@ -18,12 +18,12 @@
 - **GGUF 规范**（ggml 仓库 `docs/gguf.md`）：自描述元数据、K-quants 类型枚举（Q4_K_M、IQ4_XS、MXFP4 等）与版本演进。
 - **OCP FP8 规范（E4M3/E5M2）**：S.1111.111 为 NaN 等位级细节。
 
-## 官方文档与开源项目（版本信息截至 2026-10）
+## 官方文档与开源项目（版本信息截至 2026-11）
 
-- llm-compressor：<https://github.com/vllm-project/llm-compressor>（v0.13.0：Triton GPTQ kernel、MoE batched GPTQ、FP4 observer）
-- NVIDIA Model Optimizer：<https://github.com/NVIDIA/TensorRT-Model-Optimizer>（2025-12 起由 TensorRT Model Optimizer 更名；AutoQuant KV）
-- GPTQModel：<https://github.com/ModelCloud/GPTQModel>（AutoGPTQ 接班者）
-- llama.cpp 量化器与 imatrix：<https://github.com/ggerganov/llama.cpp>
+- llm-compressor：<https://github.com/vllm-project/llm-compressor>（v0.15.0：HIGGS autoquantization、block-wise QAD、MoNe/REAP、MXFP6、observer 提速；v0.13.0 引入 Triton GPTQ kernel 与 MoE batched GPTQ）
+- NVIDIA Model Optimizer：<https://github.com/NVIDIA/Model-Optimizer>（2025-12 起由 TensorRT Model Optimizer 更名，仓库已迁至 Model-Optimizer；最新 0.48.0；AutoQuant KV）
+- GPTQModel：<https://github.com/ModelCloud/GPTQModel>（AutoGPTQ 接班者，v7.10.0）
+- llama.cpp 量化器与 imatrix：<https://github.com/ggml-org/llama.cpp>（v1.0.0，2026-11-13）
 - AutoAWQ（已归档，2025-05）：<https://github.com/casper-hansen/AutoAWQ>
 - vLLM 量化支持矩阵：<https://docs.vllm.ai/en/latest/features/quantization/>
 - SGLang 量化文档：<https://docs.sglang.io/advanced_features/quantization.html>

@@ -42,7 +42,7 @@ flowchart TB
 
 **MLX**（v0.32.4，2026-10-14）是 Apple 官方的研究/部署框架，核心设计是把「统一内存」用到极致：GPU/CPU 共享同一物理内存，张量 `lazy evaluation` + 按需物化，数组操作 NumPy 风格。对端侧 LLM 的意义：Mac/iPad 上 8B 模型可以「内存映射 + GPU 直接读」零拷贝推理，KV cache 增长不触发复制。
 
-**Core ML**（coremltools 9.x）是正式产品路线：模型编译为 .mlpackage，由系统自动在 ANE/GPU/CPU 间选择（或按算子拆分）。ANE 的约束塑造了它的风格——偏好静态 shape、查表式 palettization 量化、整图 lower；Transformer 架构从 iOS 17 起有原生 `scaled_dot_product_attention` 算子。ExecuTorch v1.5.1 的 Core ML delegate 也把这条线作为 Apple 平台的落地通道。
+**Core ML**（coremltools 9.x）是正式产品路线：模型编译为 .mlpackage，由系统自动在 ANE/GPU/CPU 间选择（或按算子拆分）。ANE 的约束塑造了它的风格——偏好静态 shape、查表式 palettization 量化、整图 lower；Transformer 架构从 iOS 17 起有原生 `scaled_dot_product_attention` 算子。ExecuTorch v1.6.0 的 Core ML delegate 也把这条线作为 Apple 平台的落地通道。
 
 两者分工：**MLX 适合研究与快速产品验证，Core ML 适合上架的正式 App**。
 
@@ -61,11 +61,11 @@ flowchart LR
     F --> G
 ```
 
-v1.5.1（2026-09-23）的三个信号值得注意：QNN 线支持了 Gemma 4 与量化感知蒸馏（QNN 已能承载正式 LLM 产品）；Core ML 线补齐了 ETDump 性能分析与 SwiftPM 集成（Apple 工具链对接成熟）；XNNPACK 线加 BF16 全连接（低端 Android 芯片的 CPU 兜底在增强）。**ExecuTorch 是「Android 正式产品 + PyTorch 资产复用」的最短路径**。
+v1.6.0（2026-11-12）的几个信号值得注意：NXP Neutron delegate 达到生产可用（车规/工业 NPU 落地通道打开）；TensorRT backend 进入 beta；Torch-free Python runtime 无需 PyTorch 即可运行 `.pte`；CUDA/MLX 上支持 batched serving、prefix caching 与 DFlash 投机解码，并已整合适用于 GPU LLM 的 Muse Glimmer。此前的 v1.5.1（2026-09-23）中 QNN 线支持了 Gemma 4 与量化感知蒸馏（QNN 已能承载正式 LLM 产品），Core ML 线补齐了 ETDump 性能分析与 SwiftPM 集成。**ExecuTorch 是「Android 正式产品 + PyTorch 资产复用」的最短路径**。
 
 ## 6.5 ONNX Runtime + QNN EP：中立格式的企业路线
 
-ORT 的 ExecutionProvider 插件机制让它天然适合「一套代码、多芯片分派」：移动端常见组合是 **QNN EP**（高通 NPU）+ **CoreML EP**（Apple）+ **XNNPACK EP**（通用 CPU）。v1.31.0（2026-10-09）维持季度节奏。适合已有 ONNX 资产（传统 CV/语音模型）的团队做统一推理层；纯 LLM 场景下它更像「兼容层」而非最优解。
+ORT 的 ExecutionProvider 插件机制让它天然适合「一套代码、多芯片分派」：移动端常见组合是 **QNN EP**（高通 NPU）+ **CoreML EP**（Apple）+ **XNNPACK EP**（通用 CPU）。v1.32.0（2026-11-13）维持季度节奏。适合已有 ONNX 资产（传统 CV/语音模型）的团队做统一推理层；纯 LLM 场景下它更像「兼容层」而非最优解。
 
 ## 6.6 MLC LLM / Apache TVM：编译器极客路线
 

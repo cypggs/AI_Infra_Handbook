@@ -26,7 +26,7 @@ Triton 通过 **model repository + `config.pbtxt` + backend abstraction** 的三
 
 ## Triton 的版本演进（2025–2026）
 
-截至 2026 年 10 月，Triton 已发布到 **26.09（GitHub Release 2.73.0）**，版本号跟随 NGC 容器标签的 `YY.MM` 格式。近两年值得关注的方向：
+截至 2026 年 11 月，Triton 已发布到 **26.10（GitHub Release 2.74.0，2026-11-02）**，版本号跟随 NGC 容器标签的 `YY.MM` 格式。近两年值得关注的方向：
 
 | 时间 | 版本/事件 | 关键变化 |
 |---|---|---|
@@ -40,6 +40,7 @@ Triton 通过 **model repository + `config.pbtxt` + backend abstraction** 的三
 | 2026-07 | 26.07 / 2.71.0 | PyTorch backend 支持 NV Embedding 与 HSTU 生成式推荐模型（AOTI 路径）；OpenAI 前端增加流式 tool-call 缓冲限制；容器内含 TRT-LLM release/1.2.1 与 vLLM 0.24.0 |
 | 2026-08 | 26.08 / 2.72.0 | 修复 dynamic batcher 饥饿（`waiting_consumer_count` 漂移）与 `preserve_ordering` 顺序问题；新增 C/Python 日志回调 API；升级 CUDA 13.4.1 / TensorRT 11.2；**起不再附带 TensorRT-LLM backend 容器** |
 | 2026-09 | 26.09 / 2.73.0 | DLFW 容器**初步支持 NVIDIA Rubin GPU 架构**；构建迁移至 C++20；OpenAI 前端改进流式取消；TensorRT 11.3 / vLLM 0.29.0；废弃 developer_tools C API wrapper |
+| 2026-10 | 26.10 / 2.74.0 | vLLM backend 支持 vLLM ≥ 0.30；请求取消检查前移到 backend 派发与 TensorRT batch 组装之前；S3 addressing style 可配置；构建/发布迁移至 cuda-dl-base devel 基础镜像；Python backend 共享内存权限收紧、GPU tensor 分配可回退主机内存；TensorRT-LLM backend 容器镜像仍未回归 NGC |
 
 近两年 Triton 的演进主线非常清晰：
 

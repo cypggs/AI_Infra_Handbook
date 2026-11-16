@@ -1,6 +1,6 @@
 # 6. 源码分析
 
-本章基于 vLLM GitHub 源码，分析其目录结构、模块划分、入口函数与调用链。截至 2026 年 10 月（v0.31.0），vLLM 主分支已默认使用 V1 引擎，且 **Model Runner V2 自 v0.29.0 起成为默认执行层**（MRV1 计划在 v0.32 移除）；`vllm/engine/async_llm_engine.py` 中的 `AsyncLLMEngine` 已作为 `vllm.v1.engine.async_llm.AsyncLLM` 的别名重新导出。因此源码分析需要同时理解经典引擎（V0）和 V1 引擎两条路径，并关注 MRV2 带来的执行层变化。
+本章基于 vLLM GitHub 源码，分析其目录结构、模块划分、入口函数与调用链。截至 2026 年 11 月（v0.32.0，v0.33 处于 RC），vLLM 主分支已默认使用 V1 引擎，且 **Model Runner V2 自 v0.29.0 起成为默认执行层**（v0.32.0 起成为 ROCm 默认并移除模型特定的 MRV1 例外，MRV1 全面退场进入倒计时）；`vllm/engine/async_llm_engine.py` 中的 `AsyncLLMEngine` 已作为 `vllm.v1.engine.async_llm.AsyncLLM` 的别名重新导出。因此源码分析需要同时理解经典引擎（V0）和 V1 引擎两条路径，并关注 MRV2 带来的执行层变化。
 
 ## 仓库结构
 

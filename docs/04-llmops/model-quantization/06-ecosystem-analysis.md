@@ -1,6 +1,6 @@
 # 6. 生态与源码分析：工具链横向对比
 
-> 一句话理解：2026 年的量化工具链呈「双寡头 + 长尾」格局——**llm-compressor**（vLLM 项目/Red Hat AI）与 **NVIDIA Model Optimizer（Quark）** 覆盖「从校准到部署」的主线，**llama.cpp 量化器**与 **GPTQModel** 守住特定生态位，算法层 AWQ/GPTQ/SmoothQuant 已被吸收为标准 recipe 而非独立工具（版本信息截至 2026-10，以官方文档/release 为准）。
+> 一句话理解：2026 年的量化工具链呈「双寡头 + 长尾」格局——**llm-compressor**（vLLM 项目/Red Hat AI）与 **NVIDIA Model Optimizer（Quark）** 覆盖「从校准到部署」的主线，**llama.cpp 量化器**与 **GPTQModel** 守住特定生态位，算法层 AWQ/GPTQ/SmoothQuant 已被吸收为标准 recipe 而非独立工具（版本信息截至 2026-11，以官方文档/release 为准）。
 
 ## 6.1 生态全景
 
@@ -41,7 +41,7 @@ graph TB
 - **算法全集**：Simple PTQ、GPTQ、AWQ、SmoothQuant、AutoRound、SpinQuant/QuIP 等旋转系，以及 REAP（MoE 专家剪枝）；支持量化 + 稀疏叠加；
 - **格式覆盖**：FP8、NVFP4/MXFP4、INT4、INT8 及 W4A16 / W8A8 / W4AFP8 等混合精度，WNA4/8/16 任意位宽；
 - **API 形态**：recipe（YAML/Python）+ `oneshot()` 一次性压缩；DDP 与磁盘 offload 支撑超大模型；
-- **近期演进（v0.13.0）**：Triton GPTQ kernel（约 15× 加速）、MoE batched GPTQ（端到端约 30×）、MSE/iMatrix observer 扩展支持 FP4；Red Hat AI 持续发布 Nemotron、Kimi-K3 等量化 checkpoint。
+- **近期演进（v0.15.0，2026-10-29）**：HIGGS 按层自动选择最优量化配置的混合精度 autoquantization、block-wise QAD（对缓存的未量化子图输出做蒸馏、无需 teacher 模型）、MoNe 专家折叠剪枝与 checkpoint 空间 REAP 工作流、layerwise 压缩与重写后的 offloading 路径、MXFP6A16/A8 支持，MXFP4 MSE observer 提速约 6×；此前的 v0.13.0 引入 Triton GPTQ kernel（约 15× 加速）、MoE batched GPTQ（端到端约 30×）；Red Hat AI 持续发布 Nemotron、Kimi-K3 等量化 checkpoint。
 
 ## 6.3 主线二：NVIDIA Model Optimizer（Quark）
 
@@ -54,7 +54,7 @@ graph TB
 
 ## 6.4 生态位玩家
 
-**GPTQModel**（ModelCloud）：AutoGPTQ 的接班者——AutoGPTQ 已停止维护，GPTQModel 重写内核、支持现代 GPU 与更多格式，是 GPTQ 路线事实上的维护方。
+**GPTQModel**（ModelCloud，v7.10.0，2026-11-06）：AutoGPTQ 的接班者——AutoGPTQ 已停止维护，GPTQModel 重写内核、支持现代 GPU 与更多格式，是 GPTQ 路线事实上的维护方。
 
 **llama.cpp 量化器**：GGUF 生态的源头。imatrix（importance matrix）校准是 INT4/IQ 系列质量的隐形功臣——它把「哪些权重重要」加权进量化误差，等效于给 GPTQ 的 Hessian 思路做了一个轻量近似；社区约定俗成的命名（Q4_K_M = Q4_K 混合粒度「Medium」）决定了 GGUF 文件的流通性。
 
@@ -74,7 +74,7 @@ graph TB
 | 校准成本 | 低（单次前向） | 中（Hessian 累积） | 低 | 极低 |
 | 典型搭配 | Marlin kernel | Marlin kernel | INT8 tensor core | Hopper+ FP8 MMA |
 
-## 6.6 serving 引擎支持矩阵（截至 2026-10，以官方文档为准）
+## 6.6 serving 引擎支持矩阵（截至 2026-11，以官方文档为准）
 
 **vLLM**：AWQ、GPTQ（GPTQModel）、Marlin（覆盖 GPTQ/AWQ/FP8/FP4）、llm-compressor compressed-tensors（FP8 W8A8 / INT4 W4A16 / INT8 W4A8 / W8A8）、bitsandbytes、DeepSpeedFP、GGUF、TorchAO、NVIDIA Model Optimizer（quark）、FP8 ViT；量化 KV cache（`kv_cache_dtype`）；NVFP4 W4A16 在 Blackwell 上走 CUTLASS/Humming kernel。硬件注意：Marlin 不支持 Volta；Turing 不支持 Marlin MXFP4。
 

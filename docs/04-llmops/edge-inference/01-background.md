@@ -39,10 +39,10 @@ timeline
     2025-2026 : AI 眼镜/车载/机器人放量<br/>端侧推理从手机扩展到全场景
 ```
 
-几个标志性事实（均为一手来源口径，截至 2026-10）：
+几个标志性事实（均为一手来源口径，截至 2026-11）：
 
-- **llama.cpp** 持续高频迭代，2026-10-15 发布 v0.7.0（ggml v0.27.0），新增 LiliCorr 投机解码、GLM5-Next MTP 支持，服务器默认端口改为 9931（[GitHub Releases](https://github.com/ggml-org/llama.cpp/releases)）。
-- **ExecuTorch** 2026-09-23 发布 v1.5.1，Qualcomm QNN、Apple Core ML、XNNPACK 三条 delegate 线并行推进（[GitHub Releases](https://github.com/pytorch/executorch/releases)）。
+- **llama.cpp** 持续高频迭代，2026-11-13 发布 **v1.0.0**（v0.8.0 于 2026-10-28、v0.9.0 于 2026-11-04；ggml 同步升至 v1.0.0）：移除弃用公共 API、NextN/投机解码 API 正式升入 `llama.h`、新增 OCP FP8 KV cache 与 MoE CPU 专家缓存（可配置 CPU 占比）、`llama-server` 安全加固（SSRF/CORS/DNS rebinding/MCP 工具取消）并新增 `/v1/audio/speech` 端点，详见 [GitHub Releases](https://github.com/ggml-org/llama.cpp/releases) 与[官方博客](https://huggingface.co/blog/ggml-org/llama-cpp-v1)。
+- **ExecuTorch** 2026-11-12 发布 v1.6.0：NXP Neutron delegate 达到生产可用、TensorRT backend 进入 beta、Torch-free Python runtime（无需 PyTorch 即可跑 `.pte`）、CUDA/MLX 上支持 batched serving + prefix caching + DFlash 投机解码；Qualcomm QNN、Apple Core ML、XNNPACK 三条 delegate 线并行推进（[GitHub Releases](https://github.com/pytorch/executorch/releases)）。
 - **Apple** M4 代际 Neural Engine 标称 38 TOPS（Apple 官方口径），A18 为 35 TOPS；Private Cloud Compute 于 2024-06-10 随 Apple Intelligence 发布，安全白皮书公开于 [Apple Security Blog](https://security.apple.com/blog/private-cloud-compute/)。
 - **AI PC**：微软 Copilot+ PC 认证要求 NPU 算力 ≥ 40 TOPS，高通 Snapdragon X Elite（Hexagon NPU 45 TOPS）、Intel Lunar Lake（48 TOPS）、AMD Strix Point 达标。
 - **边缘节点**：NVIDIA JetPack 7.2.1（L4T 39.2.1）已支持 Jetson AGX Thor 与 Orin 全系，JetPack 6.2.3（L4T 36.5.2）为 Orin 的 6.x 最新版（[JetPack 归档](https://developer.nvidia.com/embedded/jetpack-archive)）。

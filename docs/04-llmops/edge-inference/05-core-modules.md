@@ -36,7 +36,7 @@ flowchart LR
 | Core ML | Apple | .mlpackage | ANE / GPU / CPU | palettization（查找表）、8bit | 全 Apple 平台系统级集成 |
 | MLC LLM | 社区（Apache TVM） | TVM 编译产物 | Metal / Vulkan / WebGPU / CUDA | 编译期量化编排 | 浏览器 WebGPU、极限性能移动端 |
 
-版本锚点（截至 2026-10，一手来源）：llama.cpp **v0.7.0**（2026-10-15）；ExecuTorch **v1.5.1**（2026-09-23，QNN 线新增 Gemma 4 支持，CMSIS-NN 升至 v8.0.0）；ONNX Runtime **v1.31.0**（2026-10-09）；MLX **v0.32.4**（2026-10-14）；coremltools 最新稳定 **9.x**（Apple 官方 GitHub）。MLC LLM 基于 Apache TVM 编译栈，近年版本节奏放缓，生产选型需评估维护风险。
+版本锚点（截至 2026-11，一手来源）：llama.cpp **v1.0.0**（2026-11-13；v0.8.0 于 2026-10-28、v0.9.0 于 2026-11-04，ggml 同步 v1.0.0）；ExecuTorch **v1.6.0**（2026-11-12，NXP Neutron 生产可用、TensorRT backend beta、Torch-free Python runtime）；ONNX Runtime **v1.32.0**（2026-11-13）；MLX **v0.32.4**（2026-10-14，暂无更新）；coremltools 最新稳定 **9.x**（Apple 官方 GitHub，9.0 于 2025-11-10 发布）。MLC LLM 基于 Apache TVM 编译栈，近年版本节奏放缓，生产选型需评估维护风险。
 
 ### 运行时的三个内部共性
 

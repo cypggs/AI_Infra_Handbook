@@ -2,7 +2,7 @@
 
 vLLM 的架构围绕 "如何高效地调度请求、管理 KV Cache、执行模型推理" 展开。整体可以分为控制路径与执行路径两层。
 
-从 vLLM 0.6+ 开始，社区并行开发了新的 **V1 引擎**（`vllm.v1`），对调度器、执行器、KV cache 管理进行了重构，目标是更低的调度开销、更好的 chunked prefill / prefix caching / speculative decoding 支持。2025 年起 V1 成为默认引擎；2026 年 9 月发布的 v0.29.0 又把 **Model Runner V2（MRV2）** 设为所有模型的默认执行层（MRV1 计划在 v0.32 移除），进一步降低了单步执行开销、支持 PP 下的 MTP/EAGLE 推测解码与双 batch 重叠。本章在介绍经典架构的同时，会标注 V1 / MRV2 的变化。
+从 vLLM 0.6+ 开始，社区并行开发了新的 **V1 引擎**（`vllm.v1`），对调度器、执行器、KV cache 管理进行了重构，目标是更低的调度开销、更好的 chunked prefill / prefix caching / speculative decoding 支持。2025 年起 V1 成为默认引擎；2026 年 9 月发布的 v0.29.0 又把 **Model Runner V2（MRV2）** 设为所有模型的默认执行层（v0.32.0 起成为 ROCm 默认并移除模型特定的 MRV1 例外，MRV1 全面退场进入倒计时），进一步降低了单步执行开销、支持 PP 下的 MTP/EAGLE 推测解码与双 batch 重叠。本章在介绍经典架构的同时，会标注 V1 / MRV2 的变化。
 
 ## 整体架构图
 

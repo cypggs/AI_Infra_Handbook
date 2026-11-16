@@ -12,11 +12,11 @@
 
 ## 官方文档与开源项目
 
-- Mooncake：<https://github.com/kvcache-ai/Mooncake>（Transfer Engine + Store，最新 v0.3.13.post1）
-- LMCache：<https://github.com/LMCache/LMCache>（分层缓存与 SERDE，最新 v0.5.6）
-- NVIDIA Dynamo：<https://github.com/ai-dynamo/dynamo>（编排层，1.5.1）与 NIXL（传输抽象）
-- vLLM KV connector 文档与 `vllm/distributed/kv_transfer/` 源码（v0.31.0）
-- SGLang HiCache 文档与 `python/sglang/srt/mem_cache/` 源码（v0.5.21）
+- Mooncake：<https://github.com/kvcache-ai/Mooncake>（Transfer Engine + Store，最新 v0.3.14）
+- LMCache：<https://github.com/LMCache/LMCache>（分层缓存与 SERDE，最新 v0.5.7.post1）
+- NVIDIA Dynamo：<https://github.com/ai-dynamo/dynamo>（编排层，v1.6.2）与 NIXL（传输抽象，v1.5.2）
+- vLLM KV connector 文档与 `vllm/distributed/kv_transfer/` 源码（v0.32.0）
+- SGLang HiCache 文档与 `python/sglang/srt/mem_cache/` 源码（v0.5.23）
 - DeepSeek 3FS：<https://github.com/deepseek-ai/3FS>（SSD 级 KV 后端）
 
 ## 手册内回链

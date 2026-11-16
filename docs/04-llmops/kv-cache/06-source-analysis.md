@@ -1,6 +1,6 @@
 # 6. 生态与源码分析
 
-> 一句话理解：2026 年的 KV Cache 基础设施已经形成一个清晰分工的生态——**Mooncake 提供传输与分布式 Store，LMCache 提供引擎旁的分层缓存，NIXL 提供裸机级传输抽象，vLLM/SGLang 通过 KV connector 开放插件点，Dynamo 在引擎之上做全局编排**；本节对比它们的定位、架构与集成方式（版本号截至 2026-10-17，以 GitHub release 为准）。
+> 一句话理解：2026 年的 KV Cache 基础设施已经形成一个清晰分工的生态——**Mooncake 提供传输与分布式 Store，LMCache 提供引擎旁的分层缓存，NIXL 提供裸机级传输抽象，vLLM/SGLang 通过 KV connector 开放插件点，Dynamo 在引擎之上做全局编排**；本节对比它们的定位、架构与集成方式（版本号截至 2026-11-17，以 GitHub release 为准）。
 
 ## 6.1 生态全景
 
@@ -38,7 +38,7 @@ graph TB
 
 **集成**：vLLM 侧提供 `MooncakeConnector`（PD 分离传输）与 `MooncakeStoreConnector`（多实例共享 KV 池/前缀复用）；SGLang 侧 TE 用于 PD/EPD 传输、Store 作为 HiCache 分层后端。TensorRT-LLM 于 2026-10 合并了 Mooncake Store connector。
 
-**版本**：v0.3.13.post1（2026-08-31，Latest），v0.3.14-rc1 预发布中。
+**版本**：v0.3.14（2026-11-03，Latest；取代 v0.3.13.post1），带来 POSIX 共享内存传输、TENT 异步 TCP/多轨路由增强、Mooncake Store 在 Grace-Blackwell 上的 NVLink 扩展显存（EGM）池化等更新。
 
 **论文关键数字**：在 Kimi 生产 trace 上，Mooncake 架构在满足 SLO 的前提下多承载约 75% 请求；长上下文场景单用户 decode 吞吐达 525 tokens/s。
 
@@ -54,13 +54,13 @@ graph TB
 - **SERDE 插件接口**：搬运途中插入压缩、token dropping、自定义序列化；
 - 2026-04 发布多进程（MP）架构，面向 MoE 推理显著降延迟。
 
-**版本**：v0.5.6（2026-10-15），按 CUDA/ROCm/XPU/MUSA 分平台发 wheel。
+**版本**：v0.5.7.post1（2026-11-12；取代 v0.5.6），按 CUDA/ROCm/XPU/MUSA 分平台发 wheel。
 
 ## 6.4 NVIDIA NIXL 与 Dynamo
 
-**NIXL**（NVIDIA Inference Xfer Library）：GPU 内存到 GPU 内存的传输抽象库，统一 NVLink、RDMA、GPUDirect 等路径，提供元数据驱动的零拷贝传输，是 Dynamo 以及 LMCache/vLLM encoder-cache 共享的底层传输件。
+**NIXL**（NVIDIA Inference Xfer Library，v1.5.2，2026-10-29）：GPU 内存到 GPU 内存的传输抽象库，统一 NVLink、RDMA、GPUDirect 等路径，提供元数据驱动的零拷贝传输，是 Dynamo 以及 LMCache/vLLM encoder-cache 共享的底层传输件。
 
-**Dynamo**：数据中心级分布式推理编排框架（1.5.1，2026-10），组件：
+**Dynamo**：数据中心级分布式推理编排框架（v1.6.2，2026-11-05；v1.6.0 发布于 2026-10-22，654 PRs / 148 contributors），组件：
 
 | 组件 | 职责 |
 |---|---|
@@ -71,21 +71,23 @@ graph TB
 | Grove | K8s 算子，NVL72 等拓扑感知调度 |
 | Fault Tolerance | canary 健康检查、在途请求迁移 |
 
-Dynamo 不替代引擎，而是把 SGLang/TensorRT-LLM/vLLM 组织成统一系统；也支持 Gateway API + EPP 的集群边缘路由模式。
+Dynamo 不替代引擎，而是把 SGLang/TensorRT-LLM/vLLM 组织成统一系统；也支持 Gateway API + EPP 的集群边缘路由模式。v1.6 的重要变化：Router 获得可插拔流控（请求分类器可延迟、重排或转向请求）、Planner 支持运行时重配 GPU 预算、Dynamo Snapshot 支撑引擎故障转移、内置引擎升级至 SGLang v0.5.21 / TensorRT-LLM 1.3.0rc29 / vLLM v0.31.0。
 
 ## 6.5 vLLM KV Connector 与 SGLang HiCache
 
-**vLLM v1（v0.31.0，2026-10-05）**：KV connector 已发展成插件生态。最近版本的 KV 相关演进：
+**vLLM v1（v0.32.0，2026-10-18；v0.33 RC 中）**：KV connector 已发展成插件生态。最近版本的 KV 相关演进：
 
+- v0.32.0：低精度 KV cache 大扩展——NVFP4 KV cache 覆盖 SM8x/SM90/SM100/SM12x（含 XQA decode 与 MiniMax-M3 稀疏注意力），ROCm 新增 4-bit `ultraquant_4bit`（密度约为 FP8 的 2 倍），GLM-5.x 在 SM100 默认 FP8 KV cache；HiSparse 按请求驻留缓存（B200 上 GLM-5.3-NVFP4 长上下文高并发吞吐最高 +58%）；
 - v0.31.0：KV offload 背压检测；prefix-cache extra keys 按来源打标；修复 KV connector + MTP 在 KV 压力下的死锁；
 - v0.30.0：新增 HiSparse（稀疏 MLA decode 的 host 驻留层，KV page 下沉到 pinned host memory，HiSparseConnector）；Mooncake Store 异构 TP 共享；encoder-cache 经 NIXL/Mooncake 共享；
 - v0.29.0：Mamba 前缀缓存内部 prefill checkpoint，TTFT 提升 9%-25%。
 
-**SGLang（v0.5.21，2026-10-02）**：
+**SGLang（v0.5.23，2026-11-02）**：
 
 - RadixAttention 持续强化：前缀缓存默认跑在 Rust 核心上；统一 radix tree 新增 SWA 分支缓存（token 命中率 43.8%→60.8%，平均 TTFT 1.57s→1.07s）；会话感知逐出（`--enable-session-radix-cache`）；
 - **HiCache 分层**：L1 GPU → L2（CPU/NVMe，如 over DCP）→ L3 远端（Mooncake Store、可动态挂载/卸载），运行中可切换；
-- PD 实例可动态在 prefill/decode 角色间切换，无需重启；mooncake 依赖升至 0.3.12.post1。
+- PD 实例可动态在 prefill/decode 角色间切换，无需重启；mooncake 依赖随 v0.3.14 继续升级；
+- v0.5.22/v0.5.23：低延迟模式（NVIDIA megakernel / AMD monokernel 插件，DeepSeek-V4.1-Flash decode 融合持久 kernel，GB300 单用户 decode 最高 +44%），DeepSeek-V4.1 在 GB300 高负载 prefill 吞吐 +1.5x、H200 每 GPU 吞吐 +2.3x。
 
 ## 6.6 DeepSeek 3FS
 
@@ -119,4 +121,4 @@ Dynamo 不替代引擎，而是把 SGLang/TensorRT-LLM/vLLM 组织成统一系�
 
 - 生态分工清晰：Mooncake 管传输与共享池，LMCache 管引擎旁分层，NIXL 管裸机传输，Dynamo 管集群编排，3FS 管 SSD 容量。
 - 引擎侧的标准化点是 vLLM KV connector 与 SGLang HiCache backend——缓存层厂商只需对接这两个插件点。
-- 版本核实（2026-10-17）：vLLM v0.31.0、SGLang v0.5.21、Mooncake v0.3.13.post1、LMCache v0.5.6、Dynamo 1.5.1。
+- 版本核实（2026-11-17）：vLLM v0.32.0、SGLang v0.5.23、Mooncake v0.3.14、LMCache v0.5.7.post1、NIXL v1.5.2、Dynamo v1.6.2。

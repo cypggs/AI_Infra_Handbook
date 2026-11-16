@@ -41,7 +41,7 @@
 
 **背景**：企业需要在异构引擎（SGLang/TensorRT-LLM/vLLM）与异构拓扑（NVL72、多机架）上统一做 PD 分离。
 
-**生产形态**（1.5.1）：
+**生产形态**（v1.6.2）：
 
 - **Smart Router**：KV 重合度 + 负载打分，减少重复 prefill；
 - **Planner**：以 TTFT/ITL 为 SLA 目标自动调整 P/D 池规模——白天 prefill 重扩 P 池，晚高峰 decode 重扩 D 池；
@@ -54,7 +54,7 @@
 
 **背景**：用户不想引入外部缓存系统，希望引擎自带分层能力。
 
-**形态**（v0.5.21）：
+**形态**（v0.5.23）：
 
 - L1 GPU → L2 CPU/NVMe → L3 远端（Mooncake Store / 可动态挂载卸载的存储）；
 - 统一 radix tree 管理全部层级的前缀索引，Rust 核心保证查找性能；

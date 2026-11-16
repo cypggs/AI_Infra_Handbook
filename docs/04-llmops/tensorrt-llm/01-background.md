@@ -24,13 +24,13 @@ TensorRT-LLM 于 2023 年底随 NVIDIA TensorRT 生态开源发布，目标是�
 - **构建期**：把 HuggingFace / Megatron / GPTQ / FP8 等 checkpoint 转换成优化后的执行计划（historically TensorRT engine / plan；现在为 PyTorch 后端的编译执行图）。
 - **运行期**：用 Executor + Batch Manager 做 In-flight Batching，动态交错 prefill 与 decode。
 
-截至 2026 年 10 月，TensorRT-LLM 稳定版为 [1.2](https://github.com/NVIDIA/TensorRT-LLM/releases)，[1.3 处于 RC 周期](https://github.com/NVIDIA/TensorRT-LLM/releases)（最新 1.3.0rc29），[1.4.0rc0](https://github.com/NVIDIA/TensorRT-LLM/releases) 已于 2026-10-14 发布。关键里程碑：
+截至 2026 年 11 月，TensorRT-LLM 稳定版仍为 [1.2](https://github.com/NVIDIA/TensorRT-LLM/releases)；[1.3 始终未转正式版](https://github.com/NVIDIA/TensorRT-LLM/releases)（停在 1.3.0rc29），开发主线已进入 [1.4 RC 周期](https://github.com/NVIDIA/TensorRT-LLM/releases)（1.4.0rc0 发布于 2026-10-14，最新 1.4.0rc3，2026-11-06）。关键里程碑：
 
 - **1.0**：PyTorch 后端成为默认/稳定后端，LLM API 稳定；`trtllm-serve` 提供 OpenAI 兼容服务入口，不再强依赖 Triton。
 - **1.1**：新增模型、FP4 / MXFP4 在 Blackwell 上的支持、KV Cache Connector 用于分离式服务、投机解码与引导解码结合。
 - **1.2**：**移除 TensorRT 后端**，PyTorch 成为唯一执行后端；支持 B300 / GB300 与 DGX Spark（beta）；投机解码统一为单模型实现（Eagle3 / MTP-Eagle / Draft-Target 不再使用独立 draft engine）。
-- **1.3（RC）**：**KVCacheManager V2** 成为多数主流模型的默认（V1 弃用）；分离式服务能力大幅增强（NIXL / Ray 传输、`DisaggTransferCoordinator`）；TRITON MoE 后端弃用（迁移至 CUTLASS）；早期 Rubin（SM107）GEMM / MoE / CuTe DSL kernel；DSpark / Helix / GVR 等新一代投机解码；Marlin NVFP4 量化 kernel。
-- **1.4（RC0）**：Mooncake store pool 对接、稀疏 KV cache 分层卸载、C++ KVCacheManagerV2 beam search，OpenEngine gRPC 绑定直接随 wheel 发布。
+- **1.3（RC，未转正）**：**KVCacheManager V2** 成为多数主流模型的默认（V1 弃用）；分离式服务能力大幅增强（NIXL / Ray 传输、`DisaggTransferCoordinator`）；TRITON MoE 后端弃用（迁移至 CUTLASS）；早期 Rubin（SM107）GEMM / MoE / CuTe DSL kernel；DSpark / Helix / GVR 等新一代投机解码；Marlin NVFP4 量化 kernel。
+- **1.4（RC）**：Mooncake store pool 对接、稀疏 KV cache 分层卸载、C++ KVCacheManagerV2 beam search，OpenEngine gRPC 绑定直接随 wheel 发布；rc 迭代至 1.4.0rc3（2026-11-06）。
 
 ## 没有 TensorRT-LLM 会怎样？
 
